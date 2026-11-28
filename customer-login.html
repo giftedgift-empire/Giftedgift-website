@@ -706,21 +706,25 @@
 
     try {
 
-      const {
-        data,
-        error
-      } =
-        await supabaseClient
-          .auth
-          .signInWithPassword({
+      const captchaToken =
+    document.querySelector('[name="cf-turnstile-response"]')?.value || '';
 
-            email:
-              email,
+if (!captchaToken) {
+    alert('Please complete the security check.');
+    return;
+}
 
-            password:
-              password
-
-          });
+const {
+    data,
+    error
+} =
+    await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password,
+        options: {
+            captchaToken: captchaToken
+        }
+    });
 
 
       if (
