@@ -493,25 +493,64 @@ setSamples();render();if(!guestMode)refreshSuggestions();translateUI();obs.obser
  $('adminDemo').remove();$('checkoutDemo').remove();
  $('status').textContent='Private administrator preview. Temporary guest-link testing only; checkout and downloads remain disabled.';
   const sharePanel=document.createElement('section');sharePanel.id='temporarySharePanel';sharePanel.className='design-tools';
-  sharePanel.innerHTML='<h3>Test interactive guest link</h3><p class="hint">Administrator test only. Anyone with the link can open the invitation for 24 hours. Use test information only. Local photo and audio are temporarily stored in Cloudflare KV, not Supabase. Uploaded audio must be about 1 MB or smaller for this test.</p><button type="button" id="createTestShare">Create test invitation link</button><p id="shareResult" role="status" style="overflow-wrap:anywhere"></p><input id="testShareURL" readonly hidden aria-label="Guest invitation link"><button type="button" id="copyTestShare" hidden>Copy guest link</button> <a id="openTestShare" hidden target="_blank" rel="noopener noreferrer">Open guest invitation</a>';
+  sharePanel.innerHTML='<h3>Test interactive guest link · Personalized picture P2</h3><p class="hint">Administrator test only. Anyone with the link can open the invitation for 24 hours. Use test information only. Local photo and audio are temporarily stored in Cloudflare KV, not Supabase. Uploaded audio must be about 1 MB or smaller for this test.</p><button type="button" id="createTestShare">Create test invitation link</button><p id="shareResult" role="status" style="overflow-wrap:anywhere"></p><input id="testShareURL" readonly hidden aria-label="Guest invitation link"><button type="button" id="copyTestShare" hidden>Copy guest link</button> <a id="openTestShare" hidden target="_blank" rel="noopener noreferrer">Open guest invitation</a> <a id="viewSocialPicture" hidden target="_blank" rel="noopener noreferrer">View social preview picture</a><img id="socialPicture" hidden alt="Personalized social preview picture" style="display:block;width:100%;max-width:600px;margin:12px auto;border-radius:8px">';
   $('status').before(sharePanel);
   const create=$('createTestShare'),output=$('shareResult'),link=$('testShareURL'),copy=$('copyTestShare'),open=$('openTestShare');
   copy.onclick=async()=>{try{await navigator.clipboard.writeText(link.value);output.textContent='Guest link copied. Anyone with the link can open the test invitation.';}catch{link.focus();link.select();output.textContent='Select and copy the link manually.';}};
+  const socialPicture=$('socialPicture'),pictureLink=$('viewSocialPicture');
+  async function svgPicture(source, theme){
+    const clone=source.cloneNode(true);
+    clone.setAttribute('width','800');clone.setAttribute('height','520');
+    const originals=[...source.querySelectorAll('*')],copies=[...clone.querySelectorAll('*')];
+    originals.forEach((el,i)=>{if(getComputedStyle(el).display==='none')copies[i].setAttribute('display','none');});
+    const xml=new XMLSerializer().serializeToString(clone).replace(/var\((--[a-z-]+)\)/g,(_,name)=>theme.getPropertyValue(name).trim()||'#c5a263');
+    const url=URL.createObjectURL(new Blob([xml],{type:'image/svg+xml;charset=utf-8'}));
+    try{const img=new Image();img.src=url;await img.decode();return img;}finally{URL.revokeObjectURL(url);}
+  }
+  async function makeSocialPicture(){
+    // Capture only the closed envelope artwork and cover words, never the interior or recipient photo.
+    resetOpening();fromForm();
+    if(document.fonts?.ready)await document.fonts.ready;
+    const cv=document.createElement('canvas');cv.width=1200;cv.height=630;const c=cv.getContext('2d',{alpha:false});
+    const theme=getComputedStyle($('phone')),bg=theme.getPropertyValue('--bg').trim()||'#152a56',accent=theme.getPropertyValue('--accent').trim()||'#d9b677';
+    c.fillStyle=bg;c.fillRect(0,0,1200,630);c.strokeStyle=accent;c.lineWidth=2;c.strokeRect(18,18,1164,594);c.globalAlpha=.45;c.strokeRect(27,27,1146,576);c.globalAlpha=1;
+    const nodes=[document.querySelector('#cover .kicker'),document.querySelector('#cover h2'),document.querySelector('#cover .tap b'),document.querySelector('#cover .tap span')];
+    const words=nodes.map(el=>el?.innerText.trim().replace(/\s+/g,' ')||'');
+    const positions=[53,108,522,575],sizes=[25,44,25,25];
+    nodes.forEach((el,i)=>{if(!el||!words[i])return;const style=getComputedStyle(el);c.fillStyle=style.color;c.font=`${style.fontStyle} ${style.fontWeight} ${data[['coverTop','coverMain','coverTap','coverBottom'][i]+'Size']==='auto'?sizes[i]:Math.max(20,Math.min(48,Number(data[['coverTop','coverMain','coverTap','coverBottom'][i]+'Size'])*1.3))}px ${style.fontFamily}`;c.textAlign='center';c.textBaseline='middle';c.direction=style.direction==='rtl'?'rtl':'ltr';
+      const text=words[i];let lines=[text];if(c.measureText(text).width>1090){const chunks=text.split(' ');if(chunks.length>1){let line='';lines=[];for(const word of chunks){if(line&&c.measureText(line+' '+word).width>1090){lines.push(line);line=word;}else line+=(line?' ':'')+word;}if(line)lines.push(line);}}if(lines.length>2)lines=[text];const step=i===1?42:25;lines.forEach((line,j)=>c.fillText(line,600,positions[i]+(j-(lines.length-1)/2)*step,1090));
+    });
+    if(specialEnvelopes.includes(data.envelopeDesign)){c.save();c.translate(350,158);c.scale(1.25,1.25);drawStationery(c,data.envelopeDesign,palettes.find(x=>x[0]===data.theme)?.[2]||'#152a56',0,'',data.lang);c.restore();}
+    else{for(const selector of ['.base svg','.front svg','.flap svg','.seal svg']){const svg=$('open').querySelector(selector);if(!svg)throw Error('Missing envelope artwork');const img=await svgPicture(svg,theme);c.drawImage(img,350,158,500,325);}}
+    let preview=cv.toDataURL('image/jpeg',.84);if(preview.length>400000)preview=cv.toDataURL('image/jpeg',.60);if(!preview.startsWith('data:image/jpeg;base64,')||preview.length>400000)throw Error('Preview image is too large or unsupported');
+    return {preview,words};
+  }
   create.onclick=async()=>{
     if(!current)return;fromForm();if(!validate())return;
     if(data.photo&&!uploaded){output.textContent='For this test, upload a photo from your device instead of using an external photo URL.';return;}
     if(data.music==='custom'&&!customTrack){output.textContent='Choose your audio file first.';return;}
-    const bodyData={...shareData(),photo:''};const cat=categoryRows.find(r=>r.id===data.eventType);
-    if(cat){bodyData.shareCategoryLabel=cat.label;bodyData.shareCategoryGroup=cat.category_group;}
-    const body=JSON.stringify({data:bodyData,uploaded,customTrack:data.music==='custom'?customTrack:'',preview:''});
-    if(uploaded.length>400000||customTrack.length>1500000&&data.music==='custom'||new TextEncoder().encode(body).byteLength>2097152){output.textContent='Test invitation is too large. Try a smaller photo or a short MP3 audio clip.';return;}
-    create.disabled=true;link.hidden=copy.hidden=open.hidden=true;link.value='';open.removeAttribute('href');output.textContent='Creating temporary invitation…';
-    try{const {data:sessionData,error}=await client.auth.getSession();if(error||!sessionData.session)throw Error('Please sign in again.');
+    create.disabled=true;link.hidden=copy.hidden=open.hidden=pictureLink.hidden=socialPicture.hidden=true;link.value='';open.removeAttribute('href');pictureLink.removeAttribute('href');output.textContent='Preparing personalized social picture…';
+    try{
+      const {preview,words}=await makeSocialPicture();
+      const bodyData={...shareData(),photo:''};const cat=categoryRows.find(r=>r.id===data.eventType);
+      if(cat){bodyData.shareCategoryLabel=cat.label;bodyData.shareCategoryGroup=cat.category_group;}
+      bodyData.sharePreviewTitle=words[1].slice(0,120);bodyData.sharePreviewDescription=[words[0],words[2],words[3]].filter(Boolean).join(' · ').slice(0,300);
+      const body=JSON.stringify({data:bodyData,uploaded,customTrack:data.music==='custom'?customTrack:'',preview});
+      if(uploaded.length>400000||(customTrack.length>1500000&&data.music==='custom')||new TextEncoder().encode(body).byteLength>2097152)throw Error('Test invitation is too large. Try a smaller photo or a short MP3 audio clip.');
+      socialPicture.src=preview;socialPicture.hidden=false;
+      output.textContent='Saving temporary invitation and personalized picture…';
+      const {data:sessionData,error}=await client.auth.getSession();if(error||!sessionData.session)throw Error('Please sign in again.');
       const r=await fetch('/api/invitation-share-test',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionData.session.access_token},body,cache:'no-store',referrerPolicy:'no-referrer'});
       const result=await r.json();if(!r.ok||!(/^[a-f0-9]{32}$/.test(result.id)))throw Error(result.error||'Unable to create invitation.');
-      const u=new URL(location.pathname,location.origin);u.searchParams.set('guest',result.id);link.value=u.href;open.href=u.href;link.hidden=copy.hidden=open.hidden=false;output.textContent='Test link created. Expires '+new Date(result.expiresAt).toLocaleString()+'. Open on another device to test.';
+      const u=new URL(location.pathname,location.origin);u.searchParams.set('guest',result.id);
+      const imageURL=new URL(u);imageURL.searchParams.set('personal-preview','1');
+      // Verify the exact endpoint used by Open Graph before exposing a share link. KV may need a short propagation interval.
+      let verified=false;for(let attempt=0;attempt<5;attempt++){if(attempt)await new Promise(resolve=>setTimeout(resolve,1500));try{const check=await fetch(imageURL.href,{cache:'no-store',referrerPolicy:'no-referrer'});if(check.ok&&/^image\/jpeg(?:;|$)/i.test(check.headers.get('Content-Type')||'')){const blob=await check.blob();const actual=await blob.arrayBuffer();const x=Uint8Array.from(atob(preview.split(',')[1]),ch=>ch.charCodeAt(0)),y=new Uint8Array(actual);if(x.length===y.length&&x.every((v,i)=>v===y[i])){verified=true;break;}}}catch{}}
+      if(!verified)throw Error('Invitation saved, but Cloudflare did not return the personalized picture. Do not share yet. Try again or check the preview function deployment.');
+      link.value=u.href;open.href=u.href;pictureLink.href=imageURL.href;link.hidden=copy.hidden=open.hidden=pictureLink.hidden=false;output.textContent='Personalized picture verified. Test link created. Expires '+new Date(result.expiresAt).toLocaleString()+'. Open on another device to test.';
     }catch(e){output.textContent=e.message;}finally{create.disabled=false;}
   };
+
  let client, current=null;
  const originalOptions=Object.fromEntries(['eventType','design','envelopeDesign','music'].map(id=>[id,Array.from($(id).options).map(o=>o.value)]));
  const builtinCategoryLabels=Object.fromEntries(Array.from($('eventType').options).map(o=>[o.value,o.textContent]));
