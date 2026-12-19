@@ -27,8 +27,16 @@ export async function onRequest(context){
   if(!record?.data || !Number.isFinite(Date.parse(record.expiresAt)) || Date.parse(record.expiresAt)<=Date.now())return next();
   const design=safeDesign(record.data.envelopeDesign);
   const pageUrl=`https://${HOST}${PATH}?guest=${id}`;
-  const imageUrl=`https://${HOST}${PATH}?envelope-preview=${design}`;
-  const meta=[['og:type','website'],['og:title','You’re specially invited | GiftedGift Empire'],['og:description','A little surprise awaits. Tap to open your special interactive invitation.'],['og:url',pageUrl],['og:image',imageUrl],['og:image:secure_url',imageUrl],['og:image:type','image/jpeg'],['og:image:width','1200'],['og:image:height','630'],['og:image:alt','A beautiful GiftedGift Empire envelope'],['og:site_name','GiftedGift Empire']].map(([k,v])=>`<meta property="${esc(k)}" content="${esc(v)}">`).join('');
+  const personal=typeof record.preview==='string' && /^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(record.preview) && record.preview.length<=400000;
+  if(url.searchParams.get('personal-preview')==='1'){
+    if(!personal)return new Response('Not found',{status:404});
+    const bytes=Uint8Array.from(atob(record.preview.split(',')[1]),c=>c.charCodeAt(0));
+    return new Response(request.method==='HEAD'?null:bytes,{headers:{'Content-Type':'image/jpeg','Content-Length':String(bytes.length),'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+  }
+  const imageUrl=personal?pageUrl+'&personal-preview=1':`https://${HOST}${PATH}?envelope-preview=${design}`;
+  const title=String(record.data.sharePreviewTitle||record.data.coverMainText||'You’re specially invited').slice(0,120)+' | GiftedGift Empire';
+  const description=String(record.data.sharePreviewDescription||record.data.coverBottomText||'A little surprise awaits. Tap to open your special interactive invitation.').slice(0,300);
+  const meta=[['og:type','website'],['og:title',title],['og:description',description],['og:url',pageUrl],['og:image',imageUrl],['og:image:secure_url',imageUrl],['og:image:type','image/jpeg'],['og:image:width','1200'],['og:image:height','630'],['og:image:alt','A beautiful GiftedGift Empire envelope'],['og:site_name','GiftedGift Empire']].map(([k,v])=>`<meta property="${esc(k)}" content="${esc(v)}">`).join('');
   const response=await next();
   if(!response.ok || !(response.headers.get('content-type')||'').includes('text/html'))return response;
   const headers=new Headers(response.headers);
