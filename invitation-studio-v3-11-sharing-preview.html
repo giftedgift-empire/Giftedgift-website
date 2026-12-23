@@ -237,7 +237,7 @@ body.gift-guest-mode{background:var(--gift-page-bg,#020a1c)}
 <button id="recoveryCancel" type="button" class="auth-link">Cancel and sign out</button></form>
 <div id="verifiedAccount" hidden><p id="verifiedIdentity"></p><p id="verifiedNewsletter" role="status"></p><button id="verifiedLogout" type="button">Sign out</button><button id="retryPreview" type="button" class="auth-link">Retry private preview</button></div>
 <p id="catalogGateStatus" role="status" aria-live="polite">Connecting to the private catalog…</p>
-</section><section id="catalogBar" hidden><p id="catalogSummary" role="status"></p><p id="freeUsageSummary" role="status"></p><button id="catalogReload" type="button">Refresh studio</button><button id="catalogLogout" type="button">Sign out</button></section><details id="customerAccountPanel" hidden style="max-width:1180px;margin:20px auto;padding:20px;background:white;border:1px solid #d5deef;border-radius:12px;color:#123a8c"><summary>My account</summary><p id="accountIdentity"></p><p id="accountUsage" role="status"></p><p id="accountMembership"></p><div id="accountPlans"></div><p class="hint">All designs are free during the Christmas launch. Two distinct creations per day; download or share the same creation again without using another slot that day.</p><label><input id="accountNewsletterConsent" type="checkbox"> I agree to receive GiftedGift Empire newsletters. I can unsubscribe at any time.</label> <button type="button" id="accountNewsletterButton" class="primary">Subscribe</button><p id="accountNewsletterStatus" role="status"></p></details><main><div class="intro"><div class="site-eyebrow">GIFTEDGIFT EMPIRE · DIGITAL PRODUCTS</div><h1>Create Your Digital Invitation / Appreciation / Well Wishes</h1><p>Celebrate special occasions, express your appreciation and send heartfelt wishes with beautifully personalized digital experiences.</p></div><div id="studioMode" class="gift-mode-tabs" role="group" aria-label="Choose what to create">
+</section><section id="catalogBar" hidden><p id="catalogSummary" role="status"></p><p id="freeUsageSummary" role="status"></p><button id="catalogReload" type="button">Refresh studio</button><button id="catalogLogout" type="button">Sign out</button></section><details id="customerAccountPanel" hidden style="max-width:1180px;margin:20px auto;padding:20px;background:white;border:1px solid #d5deef;border-radius:12px;color:#123a8c"><summary>My account</summary><p id="accountIdentity"></p><p id="accountUsage" role="status"></p><p id="accountMembership"></p><div id="accountPlans"></div><p class="hint">All designs are free during the Christmas launch. Customers have two distinct creations per day; administrators have no personal daily limit. Sharing or downloading the same creation again that day does not use another slot.</p><label><input id="accountNewsletterConsent" type="checkbox"> I agree to receive GiftedGift Empire newsletters. I can unsubscribe at any time.</label> <button type="button" id="accountNewsletterButton" class="primary">Subscribe</button><p id="accountNewsletterStatus" role="status"></p></details><main><div class="intro"><div class="site-eyebrow">GIFTEDGIFT EMPIRE · DIGITAL PRODUCTS</div><h1>Create Your Digital Invitation / Appreciation / Well Wishes</h1><p>Celebrate special occasions, express your appreciation and send heartfelt wishes with beautifully personalized digital experiences.</p></div><div id="studioMode" class="gift-mode-tabs" role="group" aria-label="Choose what to create">
 <button type="button" id="ordinaryMode" aria-pressed="true">Invitation / Appreciation / Well Wishes</button>
 <button type="button" id="wordsMode" aria-pressed="false">✦ The Gift of Words</button>
 </div>
@@ -247,6 +247,7 @@ body.gift-guest-mode{background:var(--gift-page-bg,#020a1c)}
     <p class="hint">Write a personal message in words that fly from a glowing envelope, one after another.</p>
     <form id="giftForm">
       <label for="giftTitle">Title *</label><input id="giftTitle" value="THE BEST GIFT EVER" maxlength="100" required dir="auto">
+      <label for="giftTitleColour">Title colour</label><div class="gift-colour-control"><input id="giftTitleColour" type="color" value="#f7d88e" aria-label="Choose title colour" title="Choose any title colour"><span class="hint">Choose any colour for the main title.</span></div>
       <label for="giftSubtitle">Subtitle</label><input id="giftSubtitle" value="From my heart to yours" maxlength="100" dir="auto">
       
       <div class="gift-colour-options">
@@ -655,7 +656,7 @@ setSamples();render();if(!guestMode)refreshSuggestions();translateUI();obs.obser
 // Self-contained drawing and animation. Text is never baked into the stationery.
 const GIFT_BG='#061b3c',GIFT_ENV='#c70c20';
 const GIFT_COLORS=['#e6a8ff','#ffdb83','#8ed8ff','#9bffb5','#ffc17e','#ff9caf','#f7e5b3','#9ef0ef'];
-const GIFT_DEFAULT={title:'THE BEST GIFT EVER',subtitle:'From my heart to yours',rows:['Forgiveness','Favour','Breakthrough','Peace','Joy','Love'].map((text,i)=>({text,color:GIFT_COLORS[i]})),message:'',speed:3300,music:'off',background:GIFT_BG,envelope:GIFT_ENV};
+const GIFT_DEFAULT={title:'THE BEST GIFT EVER',titleColour:'#f7d88e',subtitle:'From my heart to yours',rows:['Forgiveness','Favour','Breakthrough','Peace','Joy','Love'].map((text,i)=>({text,color:GIFT_COLORS[i]})),message:'',speed:3300,music:'off',background:GIFT_BG,envelope:GIFT_ENV};
 function giftColour(v,fallback){return typeof v==='string'&&/^#[0-9a-f]{6}$/i.test(v)?v.toLowerCase():fallback;}
 function giftMix(hex,amount,target=amount<0?0:255){
  const value=parseInt(hex.slice(1),16),k=Math.abs(amount);
@@ -666,15 +667,16 @@ function giftBackdrop(hex){const l=giftLuma(hex);return l>.36?giftMix(hex,-Math.
 function giftNormalize(raw={}){
  const safe=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
  const rows=Array.isArray(raw.rows)?raw.rows.slice(0,8).map((r,i)=>({text:safe(r?.text,90),color:/^#[0-9a-f]{6}$/i.test(r?.color||'')?r.color:GIFT_COLORS[i]})).filter(r=>r.text):[];
- return {title:safe(raw.title,100)||GIFT_DEFAULT.title,subtitle:safe(raw.subtitle,100),rows:rows.length?rows:GIFT_DEFAULT.rows.map(r=>({...r})),message:safe(raw.message,300),speed:[2400,3300,4500].includes(Number(raw.speed))?Number(raw.speed):3300,background:giftColour(raw.background,GIFT_BG),envelope:giftColour(raw.envelope,GIFT_ENV),music:typeof raw.music==='string'&&(/^(off|custom)$/.test(raw.music)||Object.hasOwn(MUSIC_TRACKS,raw.music))?raw.music:'off'};
+ return {title:safe(raw.title,100)||GIFT_DEFAULT.title,titleColour:giftColour(raw.titleColour,GIFT_DEFAULT.titleColour),subtitle:safe(raw.subtitle,100),rows:rows.length?rows:GIFT_DEFAULT.rows.map(r=>({...r})),message:safe(raw.message,300),speed:[2400,3300,4500].includes(Number(raw.speed))?Number(raw.speed):3300,background:giftColour(raw.background,GIFT_BG),envelope:giftColour(raw.envelope,GIFT_ENV),music:typeof raw.music==='string'&&(/^(off|custom)$/.test(raw.music)||Object.hasOwn(MUSIC_TRACKS,raw.music))?raw.music:'off'};
 }
 function giftPayload(g){
  const payload={giftMode:'words',giftTitle:g.title,giftSubtitle:g.subtitle,giftWords:JSON.stringify(g.rows),giftMessage:g.message,giftSpeed:String(g.speed),music:g.music,sharePreviewTitle:g.title,sharePreviewDescription:g.subtitle||'A special gift awaits you. Tap to open.',photo:''};
+ if(giftColour(g.titleColour,GIFT_DEFAULT.titleColour)!==GIFT_DEFAULT.titleColour)payload.giftTitleColour=giftColour(g.titleColour,GIFT_DEFAULT.titleColour);
  if(g.background!==GIFT_BG)payload.giftBackground=giftColour(g.background,GIFT_BG);
  if(g.envelope!==GIFT_ENV)payload.giftEnvelope=giftColour(g.envelope,GIFT_ENV);
  return payload;
 }
-function giftDecode(d){let rows;try{rows=JSON.parse(d.giftWords)}catch{}return giftNormalize({title:d.giftTitle,subtitle:d.giftSubtitle,rows,message:d.giftMessage,speed:d.giftSpeed,music:d.music,background:d.giftBackground,envelope:d.giftEnvelope});}
+function giftDecode(d){let rows;try{rows=JSON.parse(d.giftWords)}catch{}return giftNormalize({title:d.giftTitle,titleColour:d.giftTitleColour,subtitle:d.giftSubtitle,rows,message:d.giftMessage,speed:d.giftSpeed,music:d.music,background:d.giftBackground,envelope:d.giftEnvelope});}
 function giftLayout(ctx,txt,desired,min,width,maxLines){
  const chars=Array.from(txt);let lines=[],size=desired;
  for(;size>=min;size-=1){
@@ -750,7 +752,7 @@ function giftFrame(c,g,elapsed=-1){
  c.strokeStyle=giftGold(c,0,0,W,H);c.lineWidth=4;c.strokeRect(17,17,W-34,H-34);c.lineWidth=1.2;c.strokeRect(26,26,W-52,H-52);
  giftCorner(c,32,32,1,1,.72);giftCorner(c,W-32,32,-1,1,.72);giftCorner(c,32,H-32,1,-1,.72);giftCorner(c,W-32,H-32,-1,-1,.72);
  const foil=giftGold(c,100,75,640,150);giftIcon(c,360,92,1.08,foil);c.strokeStyle=foil;c.lineWidth=1.5;c.beginPath();c.moveTo(228,92);c.lineTo(323,92);c.moveTo(397,92);c.lineTo(492,92);c.stroke();
- giftText(c,g.title,360,170,620,49,26,'#f7d88e',{bold:true,italic:false,lines:2});
+ giftText(c,g.title,360,170,620,49,26,giftColour(g.titleColour,GIFT_DEFAULT.titleColour),{bold:true,italic:false,lines:2});
  giftText(c,g.subtitle,360,246,606,35,22,'#fff3df',{lines:2});
  c.strokeStyle=foil;c.beginPath();c.moveTo(225,298);c.lineTo(326,298);c.moveTo(394,298);c.lineTo(495,298);c.stroke();giftCorner(c,360,297,1,-1,.30);giftCorner(c,360,297,-1,-1,.30);
  const q=elapsed<0?0:Math.min(1,elapsed/1000);giftEnvelope(c,q,envelope);
@@ -784,7 +786,7 @@ function giftSocial(g){
  const bg=c.createLinearGradient(0,0,1200,630),backdrop=giftBackdrop(giftColour(g.background,GIFT_BG)),envelope=giftColour(g.envelope,GIFT_ENV);
  bg.addColorStop(0,g.background===GIFT_BG?'#020a1c':giftMix(backdrop,-.63));bg.addColorStop(.6,g.background===GIFT_BG?'#0b2653':giftMix(backdrop,-.12));bg.addColorStop(1,envelope===GIFT_ENV?'#2b0514':giftMix(envelope,-.78));c.fillStyle=bg;c.fillRect(0,0,1200,630);c.strokeStyle='#d9b677';c.lineWidth=2;c.strokeRect(18,18,1164,594);
  c.drawImage(portrait,80,30,325,578);
- giftIcon(c,797,96,1.4,'#e7c37a');giftText(c,g.title,797,213,660,56,30,'#f7d88e',{bold:true,italic:false,lines:3});giftText(c,g.subtitle,797,342,650,37,23,'#fff4dd',{lines:2});giftText(c,'Tap to open',797,465,630,35,26,'#f7d88e',{glow:5});giftText(c,'GIFTEDGIFT EMPIRE',797,560,630,24,20,'#e7c37a',{bold:true,italic:false,lines:1});
+ giftIcon(c,797,96,1.4,'#e7c37a');giftText(c,g.title,797,213,660,56,30,giftColour(g.titleColour,GIFT_DEFAULT.titleColour),{bold:true,italic:false,lines:3});giftText(c,g.subtitle,797,342,650,37,23,'#fff4dd',{lines:2});giftText(c,'Tap to open',797,465,630,35,26,'#f7d88e',{glow:5});giftText(c,'GIFTEDGIFT EMPIRE',797,560,630,24,20,'#e7c37a',{bold:true,italic:false,lines:1});
  let preview=canvas.toDataURL('image/jpeg',.84);if(preview.length>400000)preview=canvas.toDataURL('image/jpeg',.60);if(preview.length>400000)throw Error('Social picture is too large.');return preview;
 }
 
@@ -832,7 +834,7 @@ function giftRow(r){
 }
 function giftRead(requireValid){
  if(requireValid&&!$('giftForm').reportValidity())return false;
- const raw={title:$('giftTitle').value,subtitle:$('giftSubtitle').value,rows:[...$('giftRows').querySelectorAll('.gift-row')].map(r=>({text:r.querySelector('input[type=text]').value,color:r.querySelector('input[type=color]').value})),message:$('giftMessage').value,speed:$('giftSpeed').value,music:$('giftMusic').value,background:$('giftBackgroundColour').value,envelope:$('giftEnvelopeColour').value};
+ const raw={title:$('giftTitle').value,titleColour:$('giftTitleColour').value,subtitle:$('giftSubtitle').value,rows:[...$('giftRows').querySelectorAll('.gift-row')].map(r=>({text:r.querySelector('input[type=text]').value,color:r.querySelector('input[type=color]').value})),message:$('giftMessage').value,speed:$('giftSpeed').value,music:$('giftMusic').value,background:$('giftBackgroundColour').value,envelope:$('giftEnvelopeColour').value};
  if(requireValid&&(!raw.title.trim()||raw.rows.some(r=>!r.text.trim()))){$('giftAudioStatus').textContent='Enter a title and all words.';return false;}
  if(requireValid&&raw.music==='custom'&&!giftCustomAudio){$('giftAudioStatus').textContent='Choose your audio file first.';return false;}
  giftData=giftNormalize(raw);
@@ -856,7 +858,7 @@ function giftWireColour(presetId,colourId){
  picker.addEventListener('change',()=>{select.value=[...select.options].some(o=>o.value===picker.value)?picker.value:'custom';giftRead(false);giftRefresh();});
 }
 function giftDefaults(){
- const g=GIFT_DEFAULT;giftSetColour('giftBackgroundPreset','giftBackgroundColour',g.background);giftSetColour('giftEnvelopePreset','giftEnvelopeColour',g.envelope);$('giftTitle').value=g.title;$('giftSubtitle').value=g.subtitle;$('giftMessage').value=g.message;$('giftSpeed').value=String(g.speed);$('giftMusic').value='off';$('giftAudioBox').hidden=true;$('giftRows').replaceChildren();g.rows.forEach(giftRow);giftRead(false);giftRefresh();
+ const g=GIFT_DEFAULT;giftSetColour('giftBackgroundPreset','giftBackgroundColour',g.background);giftSetColour('giftEnvelopePreset','giftEnvelopeColour',g.envelope);$('giftTitle').value=g.title;$('giftTitleColour').value=g.titleColour;$('giftSubtitle').value=g.subtitle;$('giftMessage').value=g.message;$('giftSpeed').value=String(g.speed);$('giftMusic').value='off';$('giftAudioBox').hidden=true;$('giftRows').replaceChildren();g.rows.forEach(giftRow);giftRead(false);giftRefresh();
 }
 function giftModeSwitch(on){
  if(guestMode)return;giftStop();resetOpening();giftMode=on;document.body.classList.toggle('gift-mode',on);$('giftStudio').hidden=!on;$('ordinaryMode').setAttribute('aria-pressed',String(!on));$('wordsMode').setAttribute('aria-pressed',String(on));
@@ -1049,7 +1051,7 @@ if(guestMode)$('studioMode').hidden=true;
  let client, current=null;
  const accountPanel=$('customerAccountPanel');
  async function accountCall(name,body={}){const {data:sessionData,error}=await client.auth.getSession();if(error||!sessionData.session)throw Error('Please sign in again.');const response=await fetch('https://mvoxizdzjmtcvokowhpd.supabase.co/functions/v1/'+name,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+sessionData.session.access_token,'apikey':'sb_publishable_5wjUjC6amD7e2H_3h_7UQw_TY6orH16'},body:JSON.stringify(body),cache:'no-store'});const result=await response.json();if(!response.ok||result.success!==true)throw Error(result.error||'Account request failed.');return result;}
- async function loadAccount(){const {data:a,error}=await client.rpc('invitation_free_account');if(error||a?.success!==true)throw Error(a?.error||'Unable to verify free access.');$('accountIdentity').textContent=(a.account.name?a.account.name+' · ':'')+a.account.email+' · Verified email';const label=`${a.usage.remaining} of ${a.usage.daily_limit} free creations remaining today · resets ${new Date(a.usage.resets_at).toLocaleString()}`;$('accountUsage').textContent=label;$('freeUsageSummary').textContent=label;$('accountMembership').textContent='All designs free · no payment required';$('accountPlans').replaceChildren();accountPanel.hidden=false;}
+ async function loadAccount(){const {data:a,error}=await client.rpc('invitation_free_account');if(error||a?.success!==true)throw Error(a?.error||'Unable to verify free access.');$('accountIdentity').textContent=(a.account.name?a.account.name+' · ':'')+a.account.email+' · Verified email';const label=a.usage.unlimited===true?'Administrator · Unlimited creations':`${a.usage.remaining} of ${a.usage.daily_limit} free creations remaining today · resets ${new Date(a.usage.resets_at).toLocaleString()}`;$('accountUsage').textContent=label;$('freeUsageSummary').textContent=label;$('accountMembership').textContent=a.usage.unlimited===true?'Administrator access · no personal daily limit':'All designs free · no payment required';$('accountPlans').replaceChildren();accountPanel.hidden=false;}
 
  $('accountNewsletterButton').onclick=async()=>{const b=$('accountNewsletterButton'),out=$('accountNewsletterStatus');if(!$('accountNewsletterConsent').checked){out.textContent='Please tick the optional consent box first.';return;}b.disabled=true;try{const r=await accountCall('invitation-newsletter-subscribe',{consent:true});out.textContent=r.subscribed?'Newsletter subscription confirmed.':'Subscription not changed.';}catch(e){out.textContent=e.message;}finally{b.disabled=false;}};
 
@@ -1096,7 +1098,7 @@ if(guestMode)$('studioMode').hidden=true;
   if(oldDesign!==$('design').value)$('design').dispatchEvent(new Event('change'));
   if(!messageCustom){const active=source39(language)[$('eventType').value]?.[2]||[];if(!active.includes($('message').value))$('message').value=active[0]||'';}
   fromForm();refreshSuggestions();resetOpening();
-  $('catalogSummary').textContent=`V3.16 · ${c.enabled?'Free Christmas launch':'Private free-launch test'} · ${categories.size} categories · ${interiors.size} interiors · ${envelopes.size} envelopes · ${tracks.size} music tracks`;
+  $('catalogSummary').textContent=`V3.16.2 · ${c.enabled?'Free Christmas launch':'Private free-launch test'} · ${categories.size} categories · ${interiors.size} interiors · ${envelopes.size} envelopes · ${tracks.size} music tracks`;
   gate.hidden=true;bar.hidden=false;document.body.classList.add('catalog-ready');
  }
  const originalRender=render;
