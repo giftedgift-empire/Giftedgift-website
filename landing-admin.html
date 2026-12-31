@@ -1,0 +1,423 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Landing pages | GiftedGift Empire</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;font:16px/1.5 system-ui;color:#12294b}header{background:#102344;color:#ffca63;padding:19px 5%;font-weight:750}header a{float:right;color:white}main{max-width:1180px;width:92%;margin:32px auto}h1{font-size:clamp(28px,5vw,43px);letter-spacing:-.04em;margin:0}h2{font-size:20px;margin-top:0}section,article{background:white;border-radius:17px;padding:22px;border:1px solid #dfe4ec;margin-bottom:16px}.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.bar>:first-child{margin-right:auto}.grid{display:grid;grid-template-columns: minmax(0,4fr) minmax(0,6fr);gap:18px}button,input,textarea{font:inherit;border:1px solid #bdc9db;padding:10px;border-radius:9px;color:inherit;background:white}button{cursor:pointer;font-weight:650;font-size:14px}button:hover{border-color:#163966}button:disabled{opacity:.5}input,textarea{width:100%;margin:4px 0 12px;font-weight:400}label{font-weight:650;font-size:14px}.gold{background:#ffcb5d;border-color:#ffc144}.dark{background:#153660;color:white}small,p{color:#51637a;overflow-wrap:anywhere}iframe{background:#fafbfc;width:100%;height:680px;border:1px solid #ddd;border-radius:10px;display:block;margin:auto}#status{background:#e2eef9;border-radius:10px;padding:12px;margin:12px 0;white-space:pre-line}#status:empty{display:none}article{padding:14px 20px}a{color:#12588c}#list{overflow-wrap:anywhere}#notice{color:#765000}summary{cursor:pointer} @media(max-width:820px){.grid{grid-template-columns:100%}section{padding:15px}header{font-size:14px}iframe{height:540px}}
+
+.gge{font-family:Arial,sans-serif;background:linear-gradient(114deg,#071d52,#123e8e 60%,#09659c);color:white;border-bottom:3px solid #f4bf24}
+.gge a{text-decoration:none;color:white;font-weight:bold}
+.gge .rowtop,.gge nav{max-width:1140px;width:90%;margin:auto;display:flex;align-items:center}
+.gge .rowtop{justify-content:space-between;padding:18px 0 8px;gap:12px}
+.gge .identity{display:flex;align-items:center;gap:12px;letter-spacing:-.75px;font-size:28px;font-weight:900;line-height:1.04}
+.gge .identity img{width:58px;height:58px;background:white;padding:3px;border-radius:50%;box-sizing:border-box}
+.gge .identity b,.gge nav a:hover{color:#ffcb39}
+.gge nav{gap:26px;flex-wrap:wrap;font-size:16px}
+.gge nav a{padding:10px 0 13px;border-bottom:3px solid transparent}
+.gge nav a:hover{border-color:#ffcb39}
+.gge #lang,.gge #menu{font:700 14px Arial;background:white;color:#0b3576;padding:10px 15px;border:0;border-radius:30px}
+.gge #menu{display:none}
+.gge .actions{display:flex;gap:12px;align-items:center}
+@media(max-width:980px){
+.gge #menu{display:block;color:white;background:#ffffff1a;border:1px solid #ffffff70}
+.gge nav{display:none}.gge nav.open{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:8px 0}
+.gge .rowtop{padding:14px 0}.gge .identity{font-size:22px;gap:8px}.gge .identity img{width:48px;height:48px}
+}
+@media(max-width:600px){
+.gge .identity{font-size:18px;letter-spacing:-.4px}.gge .identity img{width:41px;height:41px}
+.gge #lang,.gge #menu{padding:9px 10px;font-size:13px}.gge .actions{gap:6px}.long{display:none}
+}
+@media(max-width:375px){.gge .identity{font-size:16px}.gge .rowtop{gap:5px;width:94%}.gge #menu{padding:9px 6px}}
+.gge .rowtop{padding:16px 0}.dark{background:#123a8c}.gold{background:#ffca34}body{background:#f0f4fb}main{max-width:1550px;width:95%}.grid{grid-template-columns: minmax(335px,365px) minmax(0,1fr);align-items:start}.grid>section{min-width:0;padding:16px}.grid>section:last-child{position:sticky;top:8px}#view{height:calc(100vh - 152px);min-height:450px}#status{padding:9px 14px}h1{font-size:30px}.gge .rowtop{max-width:1500px;width:95%;padding:12px 0}.gge .identity img{width:46px;height:46px}.gge .identity{font-size:23px}
+details{border-top:1px solid #dfe5ec;padding:12px 0}summary{font-weight:700;color:#12366e}details[open] summary{margin-bottom:13px}select{font:inherit;width:100%;padding:10px;border:1px solid #c0cede;border-radius:8px;color:#152e52;background:white;margin:5px 0 12px}.twice{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=color]{height:43px;padding:4px}small{display:block;font-size:13px;margin:6px 0}.block{display:flex;align-items:center;font-size:14px;gap:5px;margin:6px 0;background:#f1f5fb;padding:6px;border-radius:8px;cursor:grab}.block span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.block button{padding:6px}.bar{gap:6px}button{padding:9px 10px}#feedback{color:#145c49}.jump{display:none}#actions{position:sticky;bottom:0;background:white;padding:10px 0;border-top:1px solid #ddd;z-index:2}#visual>.bar{margin-top:0}#heading{font-size:17px}
+@media(max-width:850px){.grid{grid-template-columns:100%}.grid>section:last-child{position:static}.jump{display:inline-block}#view{height:70vh}.bar h1{font-size:23px}.gge .identity{font-size:17px}.gge .identity img{width:36px;height:36px}.grid>section{padding:12px}main{margin-top:16px}button{font-size:13px;padding:8px}#actions{position:static}}
+.typebar{display:flex;gap:7px;margin-bottom:12px}.typebar [aria-pressed=true]{color:white;background:#143f88}#places summary{color:#124383}#places{border-top:3px solid #ffc13c}#places #slotStatus{color:#08663a}#apply{font-size:16px;padding:12px 20px}input[type=file]{font-size:14px}#places button{font-size:15px}</style>
+<div class="gge"><div class="rowtop"><a class="identity" href="https://giftedgiftempire.com/"><img alt="" src="/my-logo.png"><span>GiftedGift <b>Empire</b></span></a><a href="/dashboard">Dashboard</a></div></div>
+<main><div class="bar"><h1>Landing Page Studio <small style="display:inline">V2.1</small></h1><button id="new" class="dark">+ New page</button></div>
+<div role="status" id="status"></div><div id="list"></div>
+<div class="grid"><section><h2 id="heading">New page</h2>
+<div id="visual">
+<div class="bar"><button id="template">New design</button><button id="undo">Undo</button><button id="export" class="dark">Export HTML</button></div>
+<details id="places"><summary>3 links &amp; pictures</summary>
+<small>Each position can have its own picture and button. An empty link uses your main checkout.</small>
+<label>Position<select id="position"><option value="top">1 · Top</option><option value="middle">2 · Middle</option><option value="bottom">3 · Bottom</option></select></label>
+<img id="thumb" alt="" style="max-width:100%;max-height:116px;border-radius:8px;display:block;margin:8px auto">
+<label>Choose a picture<input type="file" id="slotPhoto" accept="image/png,image/jpeg,image/webp"></label>
+<label>Picture description<input id="slotAlt"></label>
+<label>Button wording<input id="slotEN"></label>
+<label id="frenchLabel">French wording<input id="slotFR"></label>
+<label>Button link<input id="slotURL" type="url" placeholder="Use main checkout"></label>
+<label>Button size<select id="buttonSize"><option value="large">Large</option><option value="wide">Extra large</option><option value="full">Full width</option></select></label>
+<button id="slotApply" class="gold">Apply to this position</button> <button class="jump" id="showSlot">Preview ↓</button><small id="slotStatus"></small>
+</details>
+<details open><summary>Headings, text &amp; pictures</summary>
+<label>Choose an item or tap it in the preview<select id="pick"></select></label>
+<div id="word"><label>Wording<textarea rows="3" id="phrase"></textarea></label>
+<div class="twice"><label>Text colour<input type="color" id="ink"></label><label>Size in px<input type="number" id="size" min="10" max="110" placeholder="Auto"></label></div>
+<label>Text style<select id="role"><option value="">Keep original</option><option value="h1">H1 · Main heading</option><option value="h2">H2 · Section heading</option><option value="h3">H3 · Subheading</option><option value="h4">H4 · Minor heading</option><option value="p">Paragraph</option><option value="small">Caption</option><option value="a" disabled>Button text</option></select></label>
+<div class="typebar"><button id="bold"><b>Bold</b></button><button id="italic"><i>Italic</i></button><button id="under"><u>Underline</u></button></div>
+<label>Alignment<select id="align"><option value="">Original</option><option value="left">Left</option><option value="center">Centre</option><option value="right">Right</option></select></label>
+<div class="twice"><label>Line spacing<input type="number" step=".1" min=".8" max="4" id="leading" placeholder="Auto"></label><label>Space below (px)<input type="number" min="0" max="120" id="below" placeholder="Auto"></label></div>
+<label>Typeface<select id="font"><option value="">Original</option><option>Arial</option><option>Georgia</option><option>Trebuchet MS</option><option>Verdana</option><option>Garamond</option><option>system-ui</option></select></label></div>
+<div id="picture" hidden><label>Choose a replacement picture<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label><label>Picture description<input id="alt"></label></div>
+<div id="urlbox" hidden><label>Button link<input id="href" type="url"></label></div>
+<button class="gold" id="apply">Apply changes</button> <button class="jump">View page ↓</button><small id="feedback" role="status"></small>
+</details>
+<details open><summary>Price &amp; checkout</summary>
+<label>Display price (€)<input type="number" min="0" max="999999" step=".01" id="amount"></label>
+<label>Purchase destination<input type="url" id="buy" placeholder="https://…"></label>
+<button id="updateBuy" class="gold">Update purchase buttons</button>
+<small>Price changes apply to this page only. Keep the actual price in your store up to date.</small>
+</details>
+<details><summary>Page colours</summary>
+<div class="twice"><label>Brand blue<input type="color" value="#114793" id="blue"></label><label>Accent gold<input type="color" value="#ffcb3d" id="gold"></label></div>
+<label>Background<input type="color" value="#ffffff" id="paper"></label>
+<button id="paletteApply">Apply colours</button></details>
+<details><summary>Arrange sections</summary><small>Drag a row or use the arrows. Hidden sections stay in your draft.</small><div id="blocks"></div>
+<select id="kind" aria-label="Section type"><option>Text</option><option>Heading H1</option><option>Heading H2</option><option>Subheading H3</option><option>Subheading H4</option><option>Caption</option><option>Picture</option><option>Purchase button</option><option>Promotion</option><option>Testimonial</option><option>Affiliate recommendation</option><option>Video</option><option>Audio</option></select>
+<label>Content or button text<textarea id="extra" rows="2"></textarea></label>
+<label>HTTPS link for media, offer or affiliate<input type="url" id="media"></label>
+<button id="insert">Add section</button>
+</details></div>
+<details id="settings"><summary>Page settings &amp; search</summary><label>Page title<input id="title" maxlength="160" placeholder="Giftana – My First 1,000 Words"></label>
+<label>Public link · /p/<input id="slug" placeholder="giftana" maxlength="64"></label>
+<label>Page description for search and sharing<textarea id="description" rows="3" maxlength="500"></textarea></label>
+<label>Social preview image URL (optional)<input id="image" type="url" placeholder="https://…"></label>
+
+</details><details id="import"><summary>Import a page</summary><label>Upload your self-contained HTML page<input type="file" id="file" accept=".html,.htm"></label>
+<small>Up to 12 MB. Upload the sales page only. Keep the paid download with your checkout provider.</small>
+<div id="notice"></div>
+<label>Original purchase link inside the HTML<input id="source" placeholder="Detected from the file or enter manually"></label>
+<small>Buttons with this exact link will use the purchase destination above. For a new template use https://checkout.invalid/buy</small>
+</details><details><summary>Edit HTML or replace it with a simple product page</summary><button id="basic">Create from title and description</button><textarea id="code" aria-label="HTML source" rows="6"></textarea></details>
+<div class="bar" id="actions"><button id="save" class="dark">Save draft</button><button id="publish" class="gold">Publish</button><button id="duplicate">Duplicate</button></div>
+<small>Save a draft before publishing. Duplicate a page to use a different public link.</small>
+</section>
+<section><div class="bar"><h2>Preview</h2><button class="gold" id="mode">Try activities</button><button id="refresh">Refresh</button><button id="phone">Phone width</button></div>
+<small>Tap text or a picture to edit it. Choose Try activities to test audio and drawing.</small><iframe sandbox="allow-scripts" referrerpolicy="no-referrer" title="Draft preview" id="view"></iframe></section></div></main>
+<script>
+const $=id=>document.getElementById(id),keys=['title','description','image','buy','source'],local=location.protocol==='file:'||location.pathname.endsWith('Preview.html');
+let rev='',dirty=true,client,token='',opened='',busy=false;
+const msg=s=>$('status').textContent=s;
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+function change(){dirty=true;$('publish').disabled=true}
+function blockOf(el){return el.closest('a,button,h1,h2,h3,h4,p,small')||el}
+const toggles=[['bold','fontWeight','800','400'],['italic','fontStyle','italic','normal'],['under','textDecoration','underline','none']];
+for(const [id] of toggles)$(id).onclick=()=>{$(id).dataset.touched='yes';$(id).setAttribute('aria-pressed',String($(id).getAttribute('aria-pressed')!=='true'))};
+function typeInit(el){
+ const b=blockOf(el),tag=b.localName,button=b.matches('button,a');
+ $('role').value=button?'a':['h1','h2','h3','h4','p','small'].includes(tag)?tag:'';
+ $('role').disabled=button||!['h1','h2','h3','h4','p','small'].includes(tag)&&(!el.matches('div,span,b,strong')||!!el.closest('summary,li,label,nav')||!!el.querySelector('div,img,button,section'));
+ $('align').value=b.style.textAlign;$('leading').value=parseFloat(b.style.lineHeight)||'';$('below').value=parseInt(b.style.marginBottom)||'';
+ for(const [id,prop,on] of toggles){
+ const v=el.style[prop]||b.style[prop];$(id).dataset.touched='';$(id).setAttribute('aria-pressed',String(v===on||id==='bold'&&(!v&&/^h[1-4]$/.test(tag)||Number(v)>=600)))
+ }
+}
+function format(el){
+ let b=blockOf(el);const role=$('role').value;
+ for(const [id,prop,on,off] of toggles)if($(id).dataset.touched)el.style.setProperty(prop.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()),$(id).getAttribute('aria-pressed')==='true'?on:off,'important');
+ if(!$('role').disabled&&role&&role!==b.localName){
+ const next=doc.createElement(role);
+ for(const a of b.attributes)next.setAttribute(a.name,a.value);
+ next.dataset.ggtype=role;
+ next.append(...b.childNodes);b.replaceWith(next);b=next
+ }
+ b.style.textAlign=$('align').value;
+ b.style.lineHeight=$('leading').value?String(Math.min(4,Math.max(.8,+$('leading').value))):'';
+ b.style.marginBottom=$('below').value?Math.max(0,Math.min(120,+$('below').value))+'px':'';
+}
+const positions=['top','middle','bottom'];
+function slotInfo(){
+ const pos=$('position').value;
+ return [pos,doc.querySelector('a[data-spot="'+pos+'"]'),doc.querySelector('img[data-picture="'+pos+'"]')]
+}
+function slotRefresh(){
+ const [pos,a,img]=slotInfo();
+ $('slotPhoto').value='';$('slotAlt').value=img?.alt||'';
+ $('thumb').hidden=!img;$('thumb').style.display=img?'block':'none';
+ if(img)$('thumb').src=img.getAttribute('src');else $('thumb').removeAttribute('src');
+ $('slotEN').value=(a?.querySelector('[lang=en]')||a)?.textContent||'Buy now';
+ $('slotFR').value=a?.querySelector('[lang=fr]')?.textContent||'Acheter';
+ $('frenchLabel').hidden=!doc.querySelector('#lang');
+ const href=a?.getAttribute('href')||'';
+ $('slotURL').value=href===$('source').value?'':href;
+ $('slotURL').placeholder=$('source').value||'Use main checkout';
+ $('buttonSize').value=a?.dataset.size||'large';$('slotStatus').textContent=''
+}
+$('position').onchange=slotRefresh;
+$('showSlot').onclick=()=>$('mode').scrollIntoView();
+$('slotApply').onclick=async()=>{
+ const root=doc.querySelector('main')||doc.body;
+ let [pos,a,img]=slotInfo();
+ const href=$('slotURL').value.trim()||$('source').value;
+ if(!https(href))return alert('Add a complete HTTPS link.');
+ const file=$('slotPhoto').files[0];let data;
+ if(file){
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type))return alert('Choose a JPG, PNG or WebP.');
+ if(new Blob([$('code').value]).size-(img?.getAttribute('src')?.length||0)+file.size*1.34>11990000)return alert('This would exceed 12 MB. Please choose a smaller picture.');
+ data=await new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)})
+ }
+ snap();
+ if(!a){
+ let box=doc.createElement('div');box.dataset.slotwrap=pos;
+ const kids=[...root.children].filter(e=>!e.matches('style,script'));
+ const index=pos==='top'?Math.min(1,kids.length):pos==='middle'?Math.ceil(kids.length/2):kids.length;
+ root.insertBefore(box,kids[index]||null);
+ a=doc.createElement('a');a.dataset.spot=pos;box.append(a)
+ }
+ if(data&&!img){img=doc.createElement('img');img.dataset.picture=pos;a.before(img)}
+ if(img){if(data){img.src=data;img.removeAttribute('srcset')}img.alt=$('slotAlt').value}
+ a.href=href;a.dataset.size=$('buttonSize').value;
+ if(a.querySelector('[lang=en]')){a.querySelector('[lang=en]').textContent=$('slotEN').value||'Buy now';a.querySelector('[lang=fr]').textContent=$('slotFR').value||'Acheter'}
+ else a.textContent=$('slotEN').value||'Buy now';
+ if(![...doc.links].some(l=>l.getAttribute('href')===$('source').value)){
+ $('source').value=$('buy').value=doc.querySelector('[data-spot=top]')?.getAttribute('href')||href
+ }
+ focusY=0;commit();$('slotStatus').textContent='Updated the '+pos+' position.';setTimeout(()=>$('view').contentWindow.postMessage({spot:pos},'*'),400)
+};
+let doc,items=[],selected=0,historyStack=[],editMode=true,focusY=0;
+const https=v=>{try{return new URL(v).protocol==='https:'}catch{return false}};
+const inform=t=>{$('feedback').textContent=t};
+function snap(){
+ historyStack.push([$('code').value,$('buy').value,$('source').value,$('description').value]);
+ if(historyStack.length>4)historyStack.shift()
+}
+function commit(){
+ $('code').value='<!doctype html>'+doc.documentElement.outerHTML;
+ change();preview();inform('Updated. Save this draft to keep the change.')
+}
+function choose(i){
+ if(!items[i])return;
+ typeInit(items[i].el);selected=i;$('pick').value=String(i);
+ const {t,el}=items[i];$('word').hidden=!t;$('picture').hidden=!!t;
+ const anchor=el.closest('a');$('urlbox').hidden=!anchor||anchor.getAttribute('href')?.startsWith('#');
+ $('href').value=anchor?.getAttribute('href')||'';
+ $('phrase').value=t?.data.trim()||'';$('font').value=el.style.fontFamily.replaceAll('"','');
+ $('size').value=parseInt(el.style.fontSize)||'';
+ const rgb=el.style.color.match(/\d+/g);$('ink').value=rgb?'#'+rgb.slice(0,3).map(n=>(+n).toString(16).padStart(2,'0')).join(''):'#123a8c';
+ $('ink').dataset.changed='';$('alt').value=el.alt||'';$('photo').value='';inform('')
+}
+$('pick').onchange=()=>choose(+$('pick').value);
+$('ink').oninput=()=>$('ink').dataset.changed='1';
+$('apply').onclick=async()=>{
+ if(!items[selected])return;
+ const {el,t}=items[selected],a=el.closest('a'),dest=$('href').value.trim();
+ if(!$('urlbox').hidden&&!https(dest))return inform('Use a full HTTPS link.');
+ let data;
+ if(!t&&$('photo').files.length){
+ const f=$('photo').files[0];
+ if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>7500000)return inform('Choose a JPG, PNG or WebP under 7.5 MB.');
+ data=await new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)})}
+ snap();
+ if(t){
+ t.data=t.data.replace(/\S[\s\S]*\S|\S/,(m)=>$('phrase').value||m);
+ if($('ink').dataset.changed)el.style.color=$('ink').value;
+ if($('size').value)el.style.setProperty('font-size',Math.min(110,Math.max(10,+$('size').value))+'px','important');else el.style.removeProperty('font-size');
+ el.style.fontFamily=$('font').value;format(el);
+ }else{if(data){el.src=data;el.removeAttribute('srcset')}el.alt=$('alt').value}
+ if(!$('urlbox').hidden&&a.getAttribute('href')!==dest){
+ if(a.getAttribute('href')===$('source').value)replaceBuy(dest);else a.href=dest}
+ commit()
+};
+function replaceBuy(dest){
+ for(const a of doc.querySelectorAll('a[href]'))if(a.getAttribute('href')===$('source').value)a.href=dest;
+ $('buy').value=$('source').value=dest
+}
+$('updateBuy').onclick=()=>{
+ const link=$('buy').value.trim();if(!https(link))return alert('Add a valid HTTPS checkout link.');
+ if(!doc.querySelector('a[href]'))return alert('Choose a template first.');
+ snap();replaceBuy(link);
+ if($('amount').value&&$('amount').checkValidity()){
+ const n=Number($('amount').value).toFixed(2),price=s=>s.replace(/€\s*\d+(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?\s*€/g,m=>m.startsWith('€')?'€'+n:n.replace('.',',')+' €');
+ items.forEach(({t})=>{if(t)t.data=price(t.data)});
+ $('description').value=price($('description').value);
+ }
+ commit();$('updateBuy').textContent='Updated ✓';setTimeout(()=>$('updateBuy').textContent='Update purchase buttons',1800)
+};
+$('paletteApply').onclick=()=>{
+ snap();let style=doc.querySelector('#gg-theme')||doc.head.appendChild(doc.createElement('style'));style.id='gg-theme';
+ let b=$('blue').value,g=$('gold').value,w=$('paper').value;
+ style.textContent='body{--t:'+b+';--y:'+g+'}body,main{background:'+w+'!important}.gge,.stats,#offer,.hero .flex a:last-child,main a[data-spot=middle],main a.primary{background:'+b+'!important}.gge{border-color:'+g+'}.gge .identity b,.stats strong{color:'+g+'}.yellow,.tag,.hero .flex .yellow,main a[data-spot=bottom]{background:'+g+'!important}em svg path{fill:'+g+'}.photo img{box-shadow:8px 9px '+g+'}';
+ style.dataset.colors=[b,g,w].join(',');commit()
+};
+$('undo').onclick=()=>{if(!historyStack.length)return;[$('code').value,$('buy').value,$('source').value,$('description').value]=historyStack.pop();change();preview()};
+function sections(){
+ $('blocks').replaceChildren();let root=doc.querySelector('main')||doc.body;
+ const rows=[...root.children].filter(e=>!e.matches('style,script,link,meta'));
+ rows.forEach((el,i)=>{
+ const row=document.createElement('div');row.className='block';row.draggable=true;
+ const name=document.createElement('span');name.textContent='⠿ '+(el.dataset.label||el.id||el.querySelector('h1,h2')?.textContent.slice(0,30)||el.className||el.tagName);row.append(name);
+ function move(from,to){if(!rows[to]||!rows[from]||from===to)return;snap();rows[to][from<to?'after':'before'](rows[from]);commit()}
+ row.ondragstart=e=>e.dataTransfer.setData('text/plain',String(i));row.ondragover=e=>e.preventDefault();row.ondrop=e=>{e.preventDefault();move(Number(e.dataTransfer.getData('text/plain')),i)};
+ for(let [label,fn] of [['↑',()=>move(i,i-1)],['↓',()=>move(i,i+1)],[el.hidden?'Show':'Hide',()=>{snap();el.hidden=!el.hidden;el.style.setProperty('display',el.hidden?'none':'',el.hidden?'important':'');commit()}]]){
+ let b=document.createElement('button');b.textContent=label;b.onclick=fn;row.append(b)}
+ $('blocks').append(row)
+ })
+}
+$('insert').onclick=()=>{
+ const kind=$('kind').value,v=$('extra').value.trim(),url=$('media').value.trim();
+ if(!['Text','Promotion','Testimonial'].includes(kind)&&!https(url))return alert('Add the full HTTPS URL.');
+ if(!v)return alert('Add text or a description first.');
+ const box=doc.createElement('section');box.dataset.label=kind;box.style.cssText='max-width:900px;margin:25px auto;padding:32px;text-align:center;border-radius:20px;background:#eef5ff;font-size:21px;white-space:pre-line';
+ const heading=kind.match(/H[1-4]$/);
+ const a=doc.createElement(heading?heading[0].toLowerCase():kind==='Caption'?'small':({Picture:'img',Video:'video',Audio:'audio','Purchase button':'a','Affiliate recommendation':'a',Testimonial:'blockquote'})[kind]||'p');
+ if(a.matches('img,video,audio')){a.src=url;a.controls=true;a.alt=v;a.title=v;a.style.maxWidth='100%';a.preload='metadata';if(kind!=='Picture')box.append(v,doc.createElement('br'))}
+ else {a.textContent=v;if(a.matches('a')){a.href=url;a.style.cssText='color:white;background:#123a8c;border-radius:30px;padding:12px 20px;display:inline-block';if(kind.startsWith('Affiliate')){a.rel='sponsored';box.append('GiftedGift Empire may earn a commission on qualifying purchases.',doc.createElement('br'))}}}
+ box.append(a);snap();(doc.querySelector('main')||doc.body).append(box);commit();$('extra').value=$('media').value=''
+};
+$('template').onclick=()=>{
+ if($('code').value&&!confirm('Start a new page? Save or export any edits you want first.'))return;
+ reset();$('title').value='My new product';$('description').value='Explain what your customer will receive.';$('buy').value='';$('basic').click();
+ doc.querySelector('main').insertAdjacentHTML('beforeend','<section><h2>What’s included</h2><p>Describe the benefits here.</p></section>');
+ doc.querySelector('main a').textContent='Buy now · €9.99';doc.querySelector('main a').dataset.spot='top';commit()
+};
+function download(name,data,type='text/html'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+$('export').onclick=()=>{
+ if(!$('code').value)return alert('Choose a page first.');
+ if(!https($('buy').value)||$('buy').value.includes('checkout.invalid'))return alert('Add your checkout link first.');
+ if($('buy').value!==$('source').value)$('updateBuy').click();
+ let purchase=doc.querySelector('meta[name=gge-buy]')||doc.head.appendChild(doc.createElement('meta'));purchase.name='gge-buy';purchase.content=$('buy').value;doc.title=$('title').value;let md=doc.querySelector('meta[name=description]')||doc.head.appendChild(doc.createElement('meta'));md.name='description';md.content=$('description').value;
+ download(($('slug').value||'landing-page')+'.html','<!doctype html>'+doc.documentElement.outerHTML)
+};
+function hook(){
+ const root=document.documentElement;
+ window.addEventListener('message',e=>{if(e.source===parent&&['top','middle','bottom'].includes(e.data?.spot))document.querySelector('[data-spot="'+e.data.spot+'"]')?.scrollIntoView({block:'center'})});
+ const marked='[data-ggpick]';
+ if(root.dataset.edit==='1'){
+ const style=document.createElement('style');style.textContent=marked+':hover{outline:2px dashed #ed9e11;cursor:pointer;outline-offset:3px}';document.head.append(style);
+ document.addEventListener('click',e=>{
+ if(e.target.closest('#lang,#menu'))return;
+ const target=e.target.closest(marked);
+ if(!target)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const node=document.caretRangeFromPoint?.(e.clientX,e.clientY)?.startContainer;
+ const which=[...target.childNodes].filter(t=>t.nodeType===3&&t.data.trim()).indexOf(node);
+ parent.postMessage({pick:Number(target.dataset.ggpick.split(',')[Math.max(0,which)]),y:scrollY},'*')
+ },true)}
+ document.addEventListener('click',e=>{if(e.target.closest('a[href^="http"]'))e.preventDefault()},true);
+ window.addEventListener('load',()=>{if(root.dataset.fr==='1'&&root.lang!=='fr')document.querySelector('#lang')?.click();scrollTo(0,Number(root.dataset.y)||0)});
+ document.addEventListener('click',()=>setTimeout(()=>parent.postMessage({fr:root.lang==='fr'},'*'),10))
+}
+let french=false;
+window.onmessage=e=>{
+ if(e.source!==$('view').contentWindow||!e.data)return;
+ if(typeof e.data.fr==='boolean')french=e.data.fr;
+ if(!editMode||!Number.isInteger(e.data.pick)||!items[e.data.pick])return;
+ focusY=Number(e.data.y)||0;choose(e.data.pick);$('pick').closest('details').open=true;$('pick').scrollIntoView({block:'nearest'});inform('Edit the selected item, then tap Apply changes.')
+};
+document.querySelector('.jump').onclick=()=>$('mode').scrollIntoView();
+$('mode').onclick=()=>{editMode=!editMode;$('mode').textContent=editMode?'Try activities':'Edit page';preview()};
+function preview(){
+ doc=new DOMParser().parseFromString($('code').value,'text/html');
+ items=[];$('pick').replaceChildren();
+ const main=doc.querySelector('main')||doc.body;
+ if(!doc.querySelector('#gg-buttons')){const st=doc.createElement('style');st.id='gg-buttons';st.textContent="main a[data-spot]{display:inline-flex!important;align-items:center;justify-content:center;min-height:60px;min-width:min(100%,238px);max-width:100%;padding:16px 27px!important;font:800 21px/1.26 system-ui,sans-serif!important;border-radius:18px!important;box-shadow:0 6px 14px #061e4a26;text-align:center;overflow-wrap:anywhere;box-sizing:border-box;text-decoration:none;background:#103e89;color:white}\nmain a[data-spot]:hover{filter:brightness(1.09);box-shadow:0 8px 18px #061e4a34}\nmain a[data-spot][data-size=wide]{min-height:72px;min-width:min(100%,285px);font-size:24px!important}\nmain a[data-spot][data-size=full]{width:100%;min-height:66px}\nmain a[data-spot=bottom]{background:#ffcb3d;color:#102852}\n.hero .flex{gap:12px}.hero .flex .yellow{border-radius:18px;min-height:56px}\n#demo .middle-buy{margin:34px auto 0}\n#demo{padding-bottom:54px}\n[data-slotwrap]{margin:24px auto;text-align:center}\n[data-slotwrap] img{display:block;width:100%;max-height:440px;object-fit:contain;margin:12px auto;border-radius:15px}\nmain h4{font-size:22px;line-height:1.28}main small[data-ggtype]{display:block;font-size:14px}\n@media(max-width:600px){main a[data-spot]{width:100%;font-size:20px!important;padding:16px!important}.hero .flex .yellow{width:100%;min-height:46px}.hero .flex a[data-spot]{order:-1}.hero .flex{gap:10px}.hero .muted{text-align:center}}\n";doc.head.append(st)}
+ slotRefresh();
+ for(const el of main.querySelectorAll('*')){
+ if(el.closest('script,style,svg,noscript,template,textarea,select'))continue;
+ const indices=[];
+ for(const t of el.matches('img')?[null]:[...el.childNodes].filter(t=>t.nodeType===3&&t.data.trim())){
+ const i=items.length;items.push({el,t});indices.push(i);const lang=el.closest('span[lang]')?.lang||'';
+ $('pick').add(new Option((t&&el.closest('h1,h2,h3,h4,p,small,a')?el.closest('h1,h2,h3,h4,p,small,a').tagName+' · ':'')+(lang?lang.toUpperCase()+' · ':'')+(t?t.data.trim():'Picture · '+el.alt).slice(0,70),i))
+ }
+ if(indices.length)el.dataset.ggpick=indices.join(',')
+ }
+ const colors=(doc.querySelector('#gg-theme')?.dataset.colors||'#114793,#ffcb3d,#ffffff').split(',');
+ ['blue','gold','paper'].forEach((id,i)=>$(id).value=colors[i]);
+ $('amount').value=main.textContent.match(/€\s*(\d+(?:\.\d{1,2})?)/)?.[1]||'';
+ sections();choose(items[selected]?selected:0);
+ const policy='<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data: https:; media-src data: https:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; font-src data:; form-action \'none\'; base-uri \'none\'">';
+ const h=doc.documentElement.outerHTML.replace('<html','<html data-edit="'+Number(editMode)+'" data-y="'+focusY+'" data-fr="'+Number(french)+'"').replace('<head>','<head>'+policy).replace('</body>',()=>'<script>('+hook.toString()+')()<\/script></body>');
+ for(const item of items)delete item.el.dataset.ggpick;
+ $('view').srcdoc='<!doctype html>'+h;
+ $('undo').disabled=!historyStack.length;
+}
+function reset(){historyStack=[];selected=focusY=0;french=false;keys.concat(['slug','code','file']).forEach(k=>$(k).value='');$('notice').textContent='';$('heading').textContent='New page';$('slug').disabled=false;opened=rev='';change();preview()}
+async function upload(file){
+ if(!file||file.size>12000000)return msg('Choose an HTML page under 12 MB.');
+ historyStack=[];selected=focusY=0;const h=await file.text();$('code').value=h;
+ const links=[...h.matchAll(/<a\b[^>]*?\shref\s*=\s*["'](https:\/\/[^"']+)["']/gi)].map(m=>m[1].replaceAll('&amp;','&'));
+ const dest=h.match(/<meta name="gge-buy" content="([^"]+)/)?.[1]?.replaceAll('&amp;','&')||links.find(l=>l.includes('selar.com/'))||links.filter(l=>!l.startsWith('https://giftedgiftempire.com/')).at(-1)||links.at(-1)||'';
+ $('source').value=dest;$('buy').value=dest;
+ if(dest==='https://selar.com/giftana-1000-words'){
+ $('title').value='Giftana – My First 1,000 Words';
+ if(!opened)$('slug').value='giftana';
+ $('description').value='Try an English and French speaking workbook for ages 5–10. Explore 1,000 words, 396 illustrated pages and 2,204 recordings. Download once for €6.99.';
+ }else if(!$('title').value)$('title').value=h.match(/<title>(.*?)<\/title>/i)?.[1]||file.name;
+ if(h.includes('name="gge-buy"')){const parsed=new DOMParser().parseFromString(h,'text/html');$('title').value=parsed.title;$('description').value=parsed.querySelector('meta[name=description]')?.content||'';if(!opened)$('slug').value=file.name.replace(/\.html?$/i,'')}
+ $('notice').textContent=file.name+' · Verify the purchase link below.';change();preview()
+}
+$('file').onchange=e=>upload(e.target.files[0]);
+const shell="\n.gge{font-family:Arial,sans-serif;background:linear-gradient(114deg,#071d52,#123e8e 60%,#09659c);color:white;border-bottom:3px solid #f4bf24}\n.gge a{text-decoration:none;color:white;font-weight:bold}\n.gge .rowtop,.gge nav{max-width:1140px;width:90%;margin:auto;display:flex;align-items:center}\n.gge .rowtop{justify-content:space-between;padding:18px 0 8px;gap:12px}\n.gge .identity{display:flex;align-items:center;gap:12px;letter-spacing:-.75px;font-size:28px;font-weight:900;line-height:1.04}\n.gge .identity img{width:58px;height:58px;background:white;padding:3px;border-radius:50%;box-sizing:border-box}\n.gge .identity b,.gge nav a:hover{color:#ffcb39}\n.gge nav{gap:26px;flex-wrap:wrap;font-size:16px}\n.gge nav a{padding:10px 0 13px;border-bottom:3px solid transparent}\n.gge nav a:hover{border-color:#ffcb39}\n.gge #lang,.gge #menu{font:700 14px Arial;background:white;color:#0b3576;padding:10px 15px;border:0;border-radius:30px}\n.gge #menu{display:none}\n.gge .actions{display:flex;gap:12px;align-items:center}\n@media(max-width:980px){\n.gge #menu{display:block;color:white;background:#ffffff1a;border:1px solid #ffffff70}\n.gge nav{display:none}.gge nav.open{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;padding:8px 0}\n.gge .rowtop{padding:14px 0}.gge .identity{font-size:22px;gap:8px}.gge .identity img{width:48px;height:48px}\n}\n@media(max-width:600px){\n.gge .identity{font-size:18px;letter-spacing:-.4px}.gge .identity img{width:41px;height:41px}\n.gge #lang,.gge #menu{padding:9px 10px;font-size:13px}.gge .actions{gap:6px}.long{display:none}\n}\n@media(max-width:375px){.gge .identity{font-size:16px}.gge .rowtop{gap:5px;width:94%}.gge #menu{padding:9px 6px}}\n</style><div class=\"gge\"><div class=\"rowtop\"><a class=\"identity\" href=\"https://giftedgiftempire.com/\"><img alt=\"\" src=\"https://giftedgiftempire.com/my-logo.png\"><span>GiftedGift <b>Empire</b></span></a><div class=\"actions\"><button id=\"menu\" aria-expanded=\"false\" aria-controls=\"links\" onclick=\"this.setAttribute('aria-expanded',document.getElementById('links').classList.toggle('open'))\">Menu</button></div></div><nav id=\"links\"><a href=\"https://giftedgiftempire.com/\">Home</a><a href=\"https://giftedgiftempire.com/shop.html\">Shop</a><a href=\"https://giftedgiftempire.com/categories.html\">Categories</a><a href=\"https://giftedgiftempire.com/daily-inspiration.html\">Daily Inspiration</a><a href=\"https://giftedgiftempire.com/blog\">Blog</a><a href=\"https://giftedgiftempire.com/deals.html\">Deals</a><a href=\"https://giftedgiftempire.com/about.html\">About</a><a href=\"https://giftedgiftempire.com/contact.html\">Contact</a><a href=\"https://giftedgiftempire.com/cart.html\">Cart</a></nav></div>";
+$('basic').onclick=()=>{
+ if($('code').value&&!confirm('Replace the editor contents?'))return;
+ $('source').value='https://checkout.invalid/buy';
+ $('code').value='<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;color:#112745;font:19px/1.55 system-ui}main{max-width:760px;margin:4% auto;padding:24px}main img{width:100%;border-radius:24px}main a{display:inline-block;background:#ffc44a;padding:14px 28px;color:inherit;border-radius:30px;text-decoration:none;font-weight:bold}p{white-space:pre-line}'+shell+'<main><h1>'+esc($('title').value)+'</h1>'+($('image').value.startsWith('https://')?'<img alt="" src="'+esc($('image').value)+'">':'')+'<p>'+esc($('description').value)+'</p><a href="https://checkout.invalid/buy">Buy now →</a></main>';change();preview()
+};
+$('phone').onclick=()=>{$('view').style.maxWidth=$('view').style.maxWidth?'':'375px';$('phone').textContent=$('view').style.maxWidth?'Full width':'Phone width'};
+$('refresh').onclick=preview;
+document.querySelectorAll('input,textarea').forEach(el=>el.oninput=change);
+$('new').onclick=()=>{if(!$('code').value||!dirty||confirm('Discard unsaved changes?'))reset()};
+$('duplicate').onclick=()=>{opened=rev='';$('heading').textContent='Copy • choose a new link';$('slug').disabled=false;$('slug').value+='-copy';change()};
+async function api(action,data={}){
+ if(local)return offline(action,data);
+ const session=(await client.auth.getSession()).data.session;
+ if(!session)throw Error('Sign in from your admin dashboard first.');
+ const r=await fetch('/p/manage',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({action,...data})});
+ const result=await r.json();if(!r.ok)throw Error(result);return result
+}
+function work(fn){return async()=>{if(busy)return;busy=true;document.querySelector('main').inert=true;try{await fn()}catch(e){msg(e.message);window.scrollTo(0,0)}finally{busy=false;document.querySelector('main').inert=false}}}
+async function openPage(slug){
+ historyStack=[];const d=await api('open',{slug});opened=slug;rev=d.rev;$('slug').value=slug;$('slug').disabled=true;keys.forEach(k=>$(k).value=d.meta[k]);$('file').value='';$('notice').textContent='';$('heading').textContent='Edit draft';$('code').value=d.html;dirty=false;$('publish').disabled=false;preview()
+}
+async function list(){
+ const pages=await api('list');$('list').replaceChildren();
+ for(const p of pages){
+ const row=document.createElement('article'),title=JSON.parse(p.meta).title;
+ row.innerHTML='<b>'+esc(title)+'</b> · '+(p.live?(p.live===p.draft?'Published':'Published with draft changes'):'Draft')+'<br><small>'+p.views+' page requests · '+p.clicks+' checkout clicks</small><div class="bar"><button>Edit</button></div>';
+ if(local)row.querySelector('small').textContent='Saved on this device';row.querySelector('button').onclick=work(async()=>{if(dirty&&$('code').value&&!confirm('Discard unsaved changes?'))return;await openPage(p.slug);$('heading').scrollIntoView()});
+ if(p.live){
+ const bar=row.querySelector('.bar'),url=location.origin+'/p/'+p.slug;
+ const a=document.createElement('a');a.textContent='/p/'+p.slug;a.href=url;a.target='_blank';a.rel='noopener';bar.append(a);
+ const add=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=work(fn);bar.append(b)};
+ add('Copy link',async()=>{await navigator.clipboard.writeText(url);msg('Link copied')});
+ add('Unpublish',async()=>{if(confirm('Remove this page from public view?')){await api('unpublish',{slug:p.slug,rev:p.draft});await list();msg('Page unpublished. Draft retained.')}})
+ }
+ $('list').append(row)
+ }
+}
+$('save').onclick=work(async()=>{
+ const meta=Object.fromEntries(keys.map(k=>[k,$(k).value.trim()])),slug=$('slug').value.trim(),html=$('code').value;
+ if(!slug){$('settings').open=true;throw Error('Choose a public link in Page settings first.')}
+ if(!https(meta.buy)||meta.buy.includes('checkout.invalid'))throw Error('Enter a real HTTPS purchase destination.');
+ if(!meta.source||![...html.matchAll(/<a\b[^>]*?\shref\s*=\s*(["'])(.*?)\1/gi)].some(m=>m[2].replaceAll('&amp;','&')===meta.source))throw Error('Match the original purchase link to a button in the HTML.');
+ await api('save',{slug,rev,meta,html});await openPage(slug);await list();msg(local?'Draft saved on this device.':'Draft saved. Publish when ready.');window.scrollTo(0,0)
+});
+$('publish').onclick=work(async()=>{if(!dirty&&confirm('Publish /p/'+opened+' to the public website?')){await api('publish',{slug:opened,rev});await list();msg('Published at '+location.origin+'/p/'+opened);window.scrollTo(0,0)}});
+async function offline(action,data){
+ const db=await new Promise((ok,no)=>{const r=indexedDB.open('gge-studio-v2',1);r.onupgradeneeded=()=>r.result.createObjectStore('drafts',{keyPath:'slug'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(Error('Use Export HTML to save on this device.'))});
+ const get=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+ const tx=db.transaction('drafts','readwrite'),st=tx.objectStore('drafts');
+ try{
+ if(action==='list')return (await get(st.getAll())).map(p=>({...p,meta:JSON.stringify(p.meta),views:0,clicks:0}));
+ const old=await get(st.get(data.slug));
+ if(action==='open')return old;
+ if(action!=='save')throw Error('Publish from the installed dashboard.');
+ if(old&&old.rev!==data.rev)throw Error('Reopen the saved draft or use another link.');
+ await get(st.put({...data,rev:String(Date.now())}));await new Promise((ok,no)=>{tx.oncomplete=ok;tx.onabort=()=>no(tx.error)});return true
+ }finally{db.close()}
+}
+reset();
+if(local){
+ $('publish').hidden=true;
+ document.querySelector('#actions+small').textContent='Drafts stay in this browser. Export HTML for a portable copy.';
+ document.querySelector('.rowtop>a:last-child').hidden=true;
+ msg('Offline editor • Tap the preview to personalise it. Your live website stays unchanged.');
+ list().catch(()=>msg('Local storage unavailable. Use Export HTML to save your edits.'));
+ //PRELOAD
+}
+else{
+ const lib=document.createElement('script');lib.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+ lib.onload=work(async()=>{client=supabase.createClient('https://mvoxizdzjmtcvokowhpd.supabase.co','sb_publishable_5wjUjC6amD7e2H_3h_7UQw_TY6orH16');await list();msg('Select a page or upload a new design.')});
+ lib.onerror=()=>msg('Could not load admin sign-in. Please reconnect and refresh.');document.head.append(lib)
+}
+</script></html>
