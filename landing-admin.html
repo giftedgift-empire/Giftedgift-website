@@ -29,8 +29,9 @@
 details{border-top:1px solid #dfe5ec;padding:12px 0}summary{font-weight:700;color:#12366e}details[open] summary{margin-bottom:13px}select{font:inherit;width:100%;padding:10px;border:1px solid #c0cede;border-radius:8px;color:#152e52;background:white;margin:5px 0 12px}.twice{display:grid;grid-template-columns:1fr 1fr;gap:12px}input[type=color]{height:43px;padding:4px}small{display:block;font-size:13px;margin:6px 0}.block{display:flex;align-items:center;font-size:14px;gap:5px;margin:6px 0;background:#f1f5fb;padding:6px;border-radius:8px;cursor:grab}.block span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.block button{padding:6px}.bar{gap:6px}button{padding:9px 10px}#feedback{color:#145c49}.jump{display:none}#actions{position:sticky;bottom:0;background:white;padding:10px 0;border-top:1px solid #ddd;z-index:2}#visual>.bar{margin-top:0}#heading{font-size:17px}
 @media(max-width:850px){.grid{grid-template-columns:100%}.grid>section:last-child{position:static}.jump{display:inline-block}#view{height:70vh}.bar h1{font-size:23px}.gge .identity{font-size:17px}.gge .identity img{width:36px;height:36px}.grid>section{padding:12px}main{margin-top:16px}button{font-size:13px;padding:8px}#actions{position:static}}
 .typebar{display:flex;gap:7px;margin-bottom:12px}.typebar [aria-pressed=true]{color:white;background:#143f88}#places summary{color:#124383}#places{border-top:3px solid #ffc13c}#places #slotStatus{color:#08663a}#apply{font-size:16px;padding:12px 20px}input[type=file]{font-size:14px}#places button{font-size:15px}</style>
-<div class="gge"><div class="rowtop"><a class="identity" href="https://giftedgiftempire.com/"><img alt="" src="/my-logo.png"><span>GiftedGift <b>Empire</b></span></a><a href="/dashboard">Dashboard</a></div></div>
-<main><div class="bar"><h1>Landing Page Studio <small style="display:inline">V2.1</small></h1><button id="new" class="dark">+ New page</button></div>
+<div class="gge"><div class="rowtop"><a class="identity" href="https://giftedgiftempire.com/"><img alt="" src="/my-logo.png"><span>GiftedGift <b>Empire</b></span></a><div class="gge-jump"><a href="/">View website</a><a href="/dashboard">Back to dashboard</a></div></div></div>
+<style>.gge .rowtop{flex-wrap:wrap}.gge-jump{display:flex;gap:8px;flex-wrap:wrap}.gge .gge-jump a{background:#ffcf48;color:#0b2857;border-radius:10px;font-weight:bold;padding:12px 15px;font-size:15px}.gge .gge-jump a:last-child{background:white}@media(max-width:540px){.gge .gge-jump a{font-size:13px;padding:12px 10px}}</style>
+<main><div class="bar"><h1>Landing Page Studio <small style="display:inline">V2.2</small></h1><button id="new" class="dark">+ New page</button></div>
 <div role="status" id="status"></div><div id="list"></div>
 <div class="grid"><section><h2 id="heading">New page</h2>
 <div id="visual">
@@ -380,6 +381,25 @@ async function list(){
  const a=document.createElement('a');a.textContent='/p/'+p.slug;a.href=url;a.target='_blank';a.rel='noopener';bar.append(a);
  const add=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=work(fn);bar.append(b)};
  add('Copy link',async()=>{await navigator.clipboard.writeText(url);msg('Link copied')});
+ if(!local){
+ const homeAction=async visible=>{
+  let price='';
+  if(visible){
+   const value=prompt('Homepage price in euros. Leave blank to omit the price. This does not change checkout.',p.slug==='giftana'?'6.99':'');
+   if(value===null)return;
+   price=value.trim().replace(',','.');
+   if(!/^([0-9]{1,6}(\.[0-9]{1,2})?)?$/.test(price))throw Error('Use a price such as 6.99 or leave it blank.');
+  }
+  const session=(await client.auth.getSession()).data.session;
+  if(!session)throw Error('Sign in again.');
+  const result=await fetch('/p/home-cards',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({slug:p.slug,price,visible})});
+  if(!result.ok||await result.json()!==true)throw Error('Homepage change failed. Check the home-cards function and your admin login.');
+  msg(visible?'Shown on homepage.':'Removed from homepage. The page is still published.');
+  window.scrollTo(0,0);
+ };
+ add('Show on homepage',()=>homeAction(true));
+ add('Hide from homepage',()=>homeAction(false));
+ }
  add('Unpublish',async()=>{if(confirm('Remove this page from public view?')){await api('unpublish',{slug:p.slug,rev:p.draft});await list();msg('Page unpublished. Draft retained.')}})
  }
  $('list').append(row)
@@ -410,7 +430,7 @@ reset();
 if(local){
  $('publish').hidden=true;
  document.querySelector('#actions+small').textContent='Drafts stay in this browser. Export HTML for a portable copy.';
- document.querySelector('.rowtop>a:last-child').hidden=true;
+ document.querySelector('.rowtop>.gge-jump').hidden=true;
  msg('Offline editor • Tap the preview to personalise it. Your live website stays unchanged.');
  list().catch(()=>msg('Local storage unavailable. Use Export HTML to save your edits.'));
  //PRELOAD
