@@ -15,13 +15,29 @@ async function session(req,env){
  return item.until>Date.now()?item:null
 }
 // Fixed, read-only catalogue queries. No visitor email is used as an identity.
+class StudioFailure extends Error {}
 async function readRows(env,path){
- const key=env.SUPABASE_SERVICE_ROLE_KEY;
- if(!key)throw Error('Configuration missing');
- const h={apikey:key};if(!key.startsWith('sb_secret_'))h.Authorization='Bearer '+key;
- const r=await fetch(DB+'/rest/v1/'+path,{headers:h,redirect:'error'});
- if(!r.ok)throw Error('Catalogue unavailable');
- const a=await r.json();if(!Array.isArray(a))throw Error('Invalid catalogue');return a
+ const key=String(env.SUPABASE_SERVICE_ROLE_KEY||'').trim();
+ const h={apikey:key,Accept:'application/json'};
+ if(!key.startsWith('sb_secret_')) h.Authorization='Bearer '+key;
+ const part=path.split('?')[0].replace('invitation_','');
+ for(let i=0;i<2;i++){
+  let r;
+  try {
+   r=await fetch(DB+'/rest/v1/'+path,{headers:h,redirect:'error'});
+   if(r.ok){
+    const rows=await r.json();
+    if(Array.isArray(rows))return rows;
+   } else {
+    const body=await r.json().catch(()=>({}));
+    const code=String(body?.code||'');
+    const suffix=/^(?:[0-9A-Z]{5}|PGRST[0-9]{3})$/.test(code)?' '+code:'';
+    if(i===0&&r.status>=500)continue;
+    throw new StudioFailure('Studio '+part+' unavailable ('+r.status+suffix+').');
+   }
+  } catch(e){if(e instanceof StudioFailure)throw e}
+ }
+ throw new StudioFailure('Studio '+part+' connection failed.');
 }
 async function available(env){
  const [s]=await readRows(env,'invitation_settings?select=currency,all_free,enabled&id=eq.1');
@@ -42,6 +58,7 @@ async function catalog(env,lang){
  return json({currency:s.currency,all_free:true,enabled:true,categories,designs,music,messages})
 }
 async function entry({request:r,env},q){
+ let stage='session lookup';
  try{
  if(!env.INVITATION_SHARES||!env.SUPABASE_SERVICE_ROLE_KEY)return json({error:'Studio settings are incomplete.'},503);
  const op=q.get('access');
@@ -55,16 +72,24 @@ async function entry({request:r,env},q){
   return resultCookie({success:true},'',0)
  }
  if(op!=='join')return json({error:'Unavailable'},404);
+ stage='request';
  const p=await readLimited(r),email=String(p.email||'').trim();
  if(p.consent!==true||p.website||email.length>254||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||typeof p.turnstileToken!=='string'||!p.turnstileToken||p.turnstileToken.length>2048)return json({error:'Check your email address and security check.'},400);
+ stage='catalogue';
  const cat=await catalog(env,'en');if(!cat.ok)return cat;
+ stage='newsletter connection';
  const response=await fetch(DB+'/functions/v1/newsletter-subscribe',{method:'POST',redirect:'error',headers:{Origin:'https://'+HOST,'Content-Type':'application/json'},body:JSON.stringify({name:'',email,website:'',consent:true,turnstileToken:p.turnstileToken})});
+ stage='newsletter response ('+response.status+')';
  const data=await response.json();
  if(!response.ok||data.success!==true||data.subscribed===false)return json({error:'Subscription was not accepted. Please check the address and retry.'},400);
+ stage='session storage';
  const t=randomId()+randomId(),seconds=30*86400;
  await env.INVITATION_SHARES.put('access:'+t,JSON.stringify({until:Date.now()+seconds*1000}),{expirationTtl:seconds});
- return resultCookie(await cat.json(),t,seconds);
- }catch{return json({error:'Studio service unavailable. Please try again later.'},503)}
+ stage='session cookie';
+ const out=new Headers(headers);
+ out.set('Set-Cookie',cookie(t,seconds));
+ return new Response(cat.body,{headers:out});
+ }catch(e){return json({error:e instanceof StudioFailure?e.message:'Studio could not complete '+stage+'.'},503)}
 }
 
 async function readLimited(request){const reader=request.body?.getReader();if(!reader)throw Error('Missing body');let size=0,text='';const decoder=new TextDecoder('utf-8',{fatal:true});try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>MAX){await reader.cancel();throw Error('Size limit exceeded');}text+=decoder.decode(value,{stream:true});}return JSON.parse(text+decoder.decode());}finally{reader.releaseLock();}}
