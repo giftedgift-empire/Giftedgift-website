@@ -24,7 +24,7 @@ async function readRows(env,path){
  for(let i=0;i<2;i++){
   let r;
   try {
-   r=await fetch(DB+'/rest/v1/'+path,{headers:h,redirect:'error'});
+   r=await fetch(DB+'/rest/v1/'+path,{headers:h,redirect:'manual'});
    if(r.ok){
     const rows=await r.json();
     if(Array.isArray(rows))return rows;
@@ -78,7 +78,7 @@ async function entry({request:r,env},q){
  stage='catalogue';
  const cat=await catalog(env,'en');if(!cat.ok)return cat;
  stage='newsletter connection';
- const response=await fetch(DB+'/functions/v1/newsletter-subscribe',{method:'POST',redirect:'error',headers:{Origin:'https://'+HOST,'Content-Type':'application/json'},body:JSON.stringify({name:'',email,website:'',consent:true,turnstileToken:p.turnstileToken})});
+ const response=await fetch(DB+'/functions/v1/newsletter-subscribe',{method:'POST',redirect:'manual',headers:{Origin:'https://'+HOST,'Content-Type':'application/json'},body:JSON.stringify({name:'',email,website:'',consent:true,turnstileToken:p.turnstileToken})});
  stage='newsletter response ('+response.status+')';
  const data=await response.json();
  if(!response.ok||data.success!==true||data.subscribed===false)return json({error:'Subscription was not accepted. Please check the address and retry.'},400);
